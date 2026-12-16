@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DigiCompass · Dalia Alotibi</title>
+<meta name="description" content="Assess an organisation's digital-transformation maturity across 6 dimensions and get a radar chart plus a roadmap.">
+<meta name="author" content="Dalia Alotibi">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22rg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f3d0c1%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c98a74%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235b3270%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232e1739%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20rx%3D%2246%22%20fill%3D%22url%28%23bg%29%22/%3E%3Cpath%20d%3D%22M70%2050%20Q128%2074%20128%20126%20H58%22%20fill%3D%22none%22%20stroke%3D%22url%28%23rg%29%22%20stroke-width%3D%2217%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2250%22%20r%3D%2212%22%20fill%3D%22%23f3d0c1%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22112%22%20r%3D%225%22%20fill%3D%22%23d9a38e%22%20opacity%3D%22.55%22/%3E%3Ccircle%20cx%3D%22157%22%20cy%3D%2288%22%20r%3D%226.5%22%20fill%3D%22%23d9a38e%22%20opacity%3D%22.8%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%2262%22%20r%3D%228.5%22%20fill%3D%22%23f3d0c1%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f7ecf9;--mute:#c9b5d3;--plum:#5b3270;--deep:#1e0f27;--deep2:#2e1739;--rose:#f3d0c1;--copper:#c98a74;--ok:#7fd8b0;--bad:#ff8a8a;--warn:#ffd27f;--card:rgba(255,255,255,.06);--line:rgba(243,208,193,.18);--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 85% -10%,#4a2560 0%,transparent 60%),radial-gradient(900px 500px at -10% 110%,#3a1d48 0%,transparent 55%),var(--deep);line-height:1.6}
+a{color:var(--rose)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:20px}
+header.brand{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20;background:rgba(30,15,39,.72)}
+header.brand svg{width:42px;height:42px;flex:none}
+header.brand .who{line-height:1.2}
+header.brand .who b{display:block;font-size:15px}
+header.brand .who small{color:var(--copper);letter-spacing:1.5px;font-size:11px;font-weight:600}
+header.brand .sp{flex:1}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px;font-weight:600;transition:.2s}
+.pill:hover{border-color:var(--rose);background:rgba(243,208,193,.12)}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--rose),var(--copper));color:#2e1739;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,138,116,.35)}
+.btn.ghost{background:transparent;color:var(--rose);border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+h1.title{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:26px 0 6px;background:linear-gradient(90deg,var(--rose),#fff,var(--copper));-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lead{color:var(--mute);margin-bottom:22px;max-width:680px}
+input,select,textarea{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--copper);outline-offset:1px}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+.grid{display:grid;gap:14px}
+footer.brand{text-align:center;color:var(--mute);font-size:12px;padding:30px 0 40px}
+footer.brand a{text-decoration:none}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+[hidden]{display:none!important}
+.lay{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:880px){.lay{grid-template-columns:1fr}}
+.dim{margin-bottom:16px}
+.dim h4{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}
+.dim h4 span{color:var(--rose)}
+.dim p{font-size:12.5px;color:var(--mute);margin-bottom:6px}
+.lvls{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.lvls button{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:9px;padding:6px 2px;cursor:pointer;font-size:12px}
+.lvls button.on{background:linear-gradient(135deg,var(--rose),var(--copper));color:#2e1739;font-weight:700;border-color:transparent}
+#radar{width:100%;max-width:460px;display:block;margin:auto}
+.overall{text-align:center;margin:8px 0 14px}
+.overall b{font-size:42px;color:var(--rose);display:block;line-height:1}
+.overall small{color:var(--mute)}
+.road li{margin:8px 18px;font-size:14px}
+.road li b{color:var(--rose)}
+.stage-name{display:inline-block;padding:3px 12px;border-radius:99px;background:rgba(243,208,193,.14);color:var(--rose);font-weight:700;margin-top:6px}
+
+</style>
+
+</head>
+<body>
+<header class="brand">
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d0c1"/><stop offset="1" stop-color="#c98a74"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3270"/><stop offset="1" stop-color="#2e1739"/></linearGradient></defs>
+<rect width="200" height="200" rx="46" fill="url(#bg)"/>
+<path d="M70 50 Q128 74 128 126 H58" fill="none" stroke="url(#rg)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70" cy="50" r="12" fill="#f3d0c1"/>
+<circle cx="150" cy="112" r="5" fill="#d9a38e" opacity=".55"/>
+<circle cx="157" cy="88" r="6.5" fill="#d9a38e" opacity=".8"/>
+<circle cx="162" cy="62" r="8.5" fill="#f3d0c1"/>
+</svg>
+
+<div class="who"><b data-t="_name"></b><small>DALIA ALOTIBI · DIGITAL TRANSFORMATION</small></div>
+<div class="sp"></div>
+<button class="pill" id="langBtn" type="button">EN</button>
+</header>
+<main class="wrap">
+<h1 class="title" data-t="h1"></h1>
+<p class="lead" data-t="lead"></p>
+<div class="lay">
+  <div class="card" id="dims"></div>
+  <div class="card">
+    <svg id="radar" viewBox="-160 -150 320 300"></svg>
+    <div class="overall"><b id="score">0</b><small data-t="ov"></small><br><span class="stage-name" id="stage"></span></div>
+    <h3 style="font-size:15px;margin-bottom:6px" data-t="road"></h3>
+    <ol class="road" id="road"></ol>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn ghost" id="print" data-t="print"></button><button class="btn ghost" id="reset" data-t="reset"></button></div>
+  </div>
+</div>
+
+</main>
+<footer class="brand">© <span id="yr"></span> <a href="https://github.com/Dalyasg">Dalia Alotibi</a> · <a href="https://dalia-alotibi.netlify.app" data-t="_site"></a></footer>
+<script>
+/* ---------- tiny i18n core (shared) ---------- */
+const T={_name:["Dalia Alotibi","داليا العتيبي"],_site:["Website","الموقع"],
+h1:["DigiCompass","البوصلة الرقمية"],
+lead:["Rate your organisation from 1 (ad-hoc) to 5 (optimised) on six dimensions of digital transformation. The radar updates live and the compass recommends your next three moves, weakest dimensions first.","قيّم جهتك من ١ (عشوائي) إلى ٥ (محسّن) في ستة أبعاد للتحول الرقمي. يتحدث الرسم الراداري مباشرة، وتقترح البوصلة أهم ثلاث خطوات تالية تبدأ بالأبعاد الأضعف."],
+ov:["overall maturity / 5","النضج العام / ٥"],road:["Your next 3 moves","خطواتك الثلاث القادمة"],print:["Print report","طباعة التقرير"],reset:["Reset","إعادة"],
+st1:["Initial","مبتدئ"],st2:["Developing","نامٍ"],st3:["Defined","معرَّف"],st4:["Managed","مُدار"],st5:["Optimised","محسَّن"],
+};
+let LANG=(()=>{try{return localStorage.getItem("da-lang")||"ar"}catch(e){return "ar"}})();
+const t=k=>(T[k]||[k,k])[LANG==="ar"?1:0];
+function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
+document.getElementById("langBtn").textContent=LANG==="ar"?"EN":"عربي";
+try{localStorage.setItem("da-lang",LANG)}catch(e){}
+if(typeof onLang==="function")onLang();}
+document.getElementById("langBtn").onclick=()=>{LANG=LANG==="ar"?"en":"ar";applyLang()};
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const DIMS=[
+{k:"lead",en:["Strategy & Leadership","Clear digital vision, sponsorship and funded roadmap."],ar:["الاستراتيجية والقيادة","رؤية رقمية واضحة ورعاية قيادية وخارطة طريق ممولة."],
+ rec:{en:"Publish a 12-month digital roadmap with an executive sponsor and 3 measurable goals.",ar:"انشر خارطة طريق رقمية لـ١٢ شهراً مع راعٍ تنفيذي و٣ أهداف قابلة للقياس."}},
+{k:"proc",en:["Processes & Services","Services digitised end-to-end, with no paper loops."],ar:["العمليات والخدمات","الخدمات مرقمنة بالكامل بدون دورات ورقية."],
+ rec:{en:"Map the top 5 manual processes (BPMN) and automate the highest-volume one first.",ar:"ارسم أهم ٥ عمليات يدوية (BPMN) وأتمت الأعلى حجماً أولاً."}},
+{k:"data",en:["Data & Analytics","Trusted data, dashboards and data-driven decisions."],ar:["البيانات والتحليلات","بيانات موثوقة ولوحات مؤشرات وقرارات مبنية على البيانات."],
+ rec:{en:"Define 10 KPIs, assign data owners and launch one Power BI dashboard for leadership.",ar:"عرّف ١٠ مؤشرات أداء، وحدد ملاك البيانات، وأطلق لوحة Power BI للقيادة."}},
+{k:"tech",en:["Technology & Platforms","Integrated cloud platforms, LMS/CRM, APIs."],ar:["التقنية والمنصات","منصات سحابية متكاملة وأنظمة LMS/CRM وواجهات API."],
+ rec:{en:"Integrate core systems (e.g., LMS ↔ CRM) via APIs to remove double data entry.",ar:"اربط الأنظمة الأساسية (مثل LMS ↔ CRM) عبر API لإلغاء الإدخال المزدوج."}},
+{k:"sec",en:["Cybersecurity & Risk","Controls aligned to NCA ECC, with tested incident response."],ar:["الأمن السيبراني والمخاطر","ضوابط متوافقة مع الضوابط الأساسية للهيئة الوطنية للأمن السيبراني واستجابة حوادث مُختبرة."],
+ rec:{en:"Run an NCA ECC gap assessment, enforce MFA everywhere and test backups quarterly.",ar:"نفّذ تقييم فجوات مقابل ضوابط ECC، وفعّل MFA للجميع، واختبر النسخ الاحتياطي كل ربع سنة."}},
+{k:"ppl",en:["People & Culture","Digital skills, AI literacy and a culture of experimentation."],ar:["الأفراد والثقافة","مهارات رقمية ووعي بالذكاء الاصطناعي وثقافة تجريب."],
+ rec:{en:"Launch a practical AI & digital-skills program with monthly show-and-tell sessions.",ar:"أطلق برنامجاً عملياً للذكاء الاصطناعي والمهارات الرقمية مع جلسات عرض شهرية."}}];
+let V=(()=>{try{return JSON.parse(localStorage.getItem("dmc"))||DIMS.map(()=>2)}catch(e){return DIMS.map(()=>2)}})();
+function dims(){$("dims").innerHTML=DIMS.map((d,i)=>`<div class="dim"><h4>${d[LANG][0]}<span>${V[i]}/5</span></h4><p>${d[LANG][1]}</p><div class="lvls">${[1,2,3,4,5].map(n=>`<button class="${V[i]===n?"on":""}" data-i="${i}" data-n="${n}">${n} · ${t("st"+n)}</button>`).join("")}</div></div>`).join("");
+ $("dims").querySelectorAll("button").forEach(b=>b.onclick=()=>{V[+b.dataset.i]=+b.dataset.n;try{localStorage.setItem("dmc",JSON.stringify(V))}catch(e){}render()});}
+function radar(){const N=DIMS.length,R=110,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/N;return[Math.cos(a)*r,Math.sin(a)*r]};let s=`<defs><linearGradient id="rf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d0c1" stop-opacity=".55"/><stop offset="1" stop-color="#c98a74" stop-opacity=".35"/></linearGradient></defs>`;
+ for(let l=1;l<=5;l++)s+=`<polygon points="${DIMS.map((_,i)=>pt(i,R*l/5).join(",")).join(" ")}" fill="none" stroke="rgba(243,208,193,${l===5?.35:.14})"/>`;
+ DIMS.forEach((d,i)=>{const[x,y]=pt(i,R);s+=`<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="rgba(243,208,193,.14)"/>`;const[lx,ly]=pt(i,R+24);s+=`<text x="${lx}" y="${ly}" fill="#c9b5d3" font-size="10.5" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Sans Arabic">${d[LANG][0].split(" ")[0]}</text>`});
+ const P=V.map((v,i)=>pt(i,R*v/5).join(",")).join(" ");
+ s+=`<polygon points="${P}" fill="url(#rf)" stroke="#f3d0c1" stroke-width="2"><animate attributeName="opacity" from=".4" to="1" dur=".4s"/></polygon>`;
+ V.forEach((v,i)=>{const[x,y]=pt(i,R*v/5);s+=`<circle cx="${x}" cy="${y}" r="4.5" fill="#f3d0c1"/>`});$("radar").innerHTML=s;}
+function render(){dims();radar();const avg=V.reduce((a,b)=>a+b)/V.length;$("score").textContent=avg.toFixed(1);$("stage").textContent=t("st"+Math.min(5,Math.max(1,Math.round(avg))));
+ const order=V.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]).slice(0,3);
+ $("road").innerHTML=order.map(([v,i])=>`<li><b>${DIMS[i][LANG][0]} (${v}/5):</b> ${DIMS[i].rec[LANG]}</li>`).join("");}
+$("print").onclick=()=>print();$("reset").onclick=()=>{V=DIMS.map(()=>2);render()};
+function onLang(){render()}render();
+
+</script>
+<script>applyLang();</script>
+</body>
+</html>
