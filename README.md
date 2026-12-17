@@ -10,8 +10,6 @@ A self-assessment tool for **digital transformation**. Rate an organisation from
 
 **▶ Open the compass:** https://dalyasg.github.io/digicompass/
 
-![Preview](preview.jpg)
-
 ## Dimensions
 1. Strategy & Leadership
 2. Processes & Services
@@ -21,6 +19,14 @@ A self-assessment tool for **digital transformation**. Rate an organisation from
 6. People & Culture (digital & AI skills)
 
 Useful for workshops: project it, rate together as a team, then print the one-page report.
+
+## Project structure
+```
+index.html      markup
+css/style.css   styles (brand palette, RTL/LTR layout)
+js/i18n.js      Arabic/English interface switch
+js/app.js       application logic
+```
 
 ---
 Built by **Dalia Alotibi** · Information Systems & Digital Transformation
